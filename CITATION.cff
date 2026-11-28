@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: Please cite this research software and its accompanying technical note when using the implementation
+  or results.
+type: software
+title: Template Coding of System Logs and JSON Event Streams
+authors:
+- family-names: Wyszyński
+  given-names: Piotr
+version: 0.1.0
+abstract: A comparison of template coding, plain separation and direct compression on wrapped system messages
+  and native JSON event streams.
+keywords:
+- lossless compression
+- system logs
+- JSONL
+- template coding
