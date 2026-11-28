@@ -2,6 +2,8 @@
 
 Piotr Wyszyński · Research software and technical note
 
+[![Verify research results on main](https://github.com/kljnepk/log-template-compression/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/kljnepk/log-template-compression/actions/workflows/verify.yml)
+
 **M11 reduced 2,000 OpenSSH log messages wrapped in JSONL to 8,983 B**, compared with 11,968 B for direct XZ-6 (**24.94% smaller**) and 11,237 B for direct Zstandard-19 (**20.06% smaller**). On two other samples of 2,000 messages each, from HDFS and OpenStack, forcing templates increased size relative to XZ. Each comparison decoded the exact input bytes. [Full technical note](STUDY.md)
 
 ![M11 template size relative to direct XZ and Zstandard on 2,000 messages each from OpenSSH, HDFS and OpenStack.](figures/template-effects.png)
@@ -32,4 +34,6 @@ For the table above, download the three original Loghub files at the recorded co
 
 ## License and citation
 
-The M11 codec and its pinned M10 helper (`reproduction/reference/`) are source-available under [PolyForm Noncommercial 1.0.0](LICENSE). Commercial use outside its permitted scope requires a separate license from Piotr Wyszyński. The surrounding original Python scripts and tests are covered by [MIT](LICENSES/MIT.txt). Using a script that invokes M11 also requires permission to use M11. Original prose, figures and the presentation of the measurement tables are covered by [CC BY 4.0](LICENSES/CC-BY-4.0.txt). External datasets and dependencies retain their own terms. [Citation](CITATION.cff) · [Reporting a replication](CONTRIBUTING.md)
+The M11 codec and its pinned M10 helper (`reproduction/reference/`) are source-available under [PolyForm Noncommercial 1.0.0](LICENSE). The surrounding original Python scripts and tests are covered by [MIT](LICENSES/MIT.txt). Using a script that invokes M11 also requires permission to use M11. Original prose, figures and the presentation of the measurement tables are covered by [CC BY 4.0](LICENSES/CC-BY-4.0.txt). External datasets and dependencies retain their own terms. [Citation](CITATION.cff) · [Reporting a replication](CONTRIBUTING.md)
+
+For commercial use outside the permitted scope, request a separate license from Piotr Wyszyński. Use the public issue for the initial contact and exchange business details privately. [Ask about commercial licensing](https://github.com/kljnepk/log-template-compression/issues/new?title=Commercial+licensing+inquiry)

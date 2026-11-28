@@ -2,16 +2,22 @@
   {
     "dataset": "Apache",
     "file": "Apache_2k.log",
-    "sha256": "c7efa3eb686e3a96bd2f8f4457b2a7887e9cf2f3649327f1b4e87af841363ce8"
+    "sha256": "c7efa3eb686e3a96bd2f8f4457b2a7887e9cf2f3649327f1b4e87af841363ce8",
+    "path": "Apache/Apache_2k.log",
+    "revision": "dd61d0952749ee7963bde24220d1be5ede023033"
   },
   {
     "dataset": "Linux",
     "file": "Linux_2k.log",
-    "sha256": "b3e20bc1afe732ab1bf3ed1de4bf9c809e4194e02f7dea911d918e5342e8e173"
+    "sha256": "b3e20bc1afe732ab1bf3ed1de4bf9c809e4194e02f7dea911d918e5342e8e173",
+    "path": "Linux/Linux_2k.log",
+    "revision": "dd61d0952749ee7963bde24220d1be5ede023033"
   },
   {
     "dataset": "Zookeeper",
     "file": "Zookeeper_2k.log",
-    "sha256": "e40e0af5ef9eb6e4097200f260b9d1f626b3676f861a432e87977242e75543d8"
+    "sha256": "e40e0af5ef9eb6e4097200f260b9d1f626b3676f861a432e87977242e75543d8",
+    "path": "Zookeeper/Zookeeper_2k.log",
+    "revision": "dd61d0952749ee7963bde24220d1be5ede023033"
   }
 ]

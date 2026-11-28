@@ -4,7 +4,8 @@ import sys
 from pathlib import Path
 
 root = Path(__file__).resolve().parent
-sys.path.insert(0, str(root / 'reproduction'))
+sys.path[:0] = [str(root / 'reproduction'), str(root / 'reproduction/reference')]
+import m11_codec
 from replay import measure
 
 
@@ -41,8 +42,12 @@ with (root / 'data/additional_loghub.csv').open(newline='') as source:
     additions = {r['source']: r for r in csv.DictReader(source)}
 check(set(additions) == {'OpenSSH', 'HDFS', 'OpenStack'}, 'Transfer test families')
 check(all(int(r['lines']) == 2000 for r in additions.values()), 'Transfer file lengths')
-check(all(int(r['auto_bytes']) <= min(int(r['plain_bytes']), int(r['template_bytes']))
-          for r in additions.values()), 'Selection accounting')
+raw_framing_bytes = m11_codec.HEADER.size + m11_codec.SECTION.size
+for row in [*results, *additions.values()]:
+    candidates = {'raw': int(row['xz_bytes']) + raw_framing_bytes,
+                  'plain': int(row['plain_bytes']), 'template': int(row['template_bytes'])}
+    check(int(row['auto_bytes']) == candidates[row['selected']] == min(candidates.values()),
+          f"Auto size or selected mode disagrees with the candidates for {row['sha256']}")
 check([additions[n]['selected'] for n in ('OpenSSH', 'HDFS', 'OpenStack')] ==
       ['template', 'raw', 'plain'], 'Extra transfer mode decisions')
 print('Verified 12 original JSONL cases and controls, 3 transfer cases, 9 historical archives and the example.')

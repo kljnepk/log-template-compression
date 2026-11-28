@@ -7,6 +7,7 @@ authors:
 - family-names: Wyszyński
   given-names: Piotr
 version: 0.1.0
+repository-code: 'https://github.com/kljnepk/log-template-compression'
 abstract: A comparison of template coding, plain separation and direct compression on wrapped system messages
   and native JSON event streams.
 keywords:

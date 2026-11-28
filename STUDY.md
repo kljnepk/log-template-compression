@@ -50,7 +50,7 @@ python3 verify.py
 python3 reproduction/replay.py examples/events.jsonl
 ```
 
-For each wrapped development input, obtain the matching Apache, Linux or ZooKeeper 2k log from Loghub. Check its raw digest in the supplied source list. For example, turn the original Apache lines into the exact experiment input and measure it.
+For each wrapped development input, obtain the matching Apache, Linux or ZooKeeper 2k log at the revision and path in the [source manifest](data/loghub_inputs.json). Check the raw SHA-256 there before wrapping it. For example, turn the original Apache lines into the exact experiment input and measure it.
 
 ```sh
 python3 reproduction/prepare_input.py wrap-log Apache_2k.log Apache_2k_DERIVED.jsonl
@@ -64,10 +64,18 @@ python3 reproduction/prepare_input.py event-prefix 2016-06-15-9.json.gz events_2
 python3 reproduction/replay.py events_256k.jsonl
 ```
 
-For the three additional Loghub inputs, use the repository revision and the raw digests from the additional-input table. Run the same wrap-log and replay commands for each file. With python-zstandard 0.25.0 installed, run the independent direct-archive controls on any of the reconstructed inputs. The original measurements used libzstd 1.5.7, a single frame with content size, no checksum, and gzip with an empty filename and zero timestamp.
+For the OpenSSH result in the README, download the [pinned OpenSSH input](https://github.com/logpai/loghub/blob/dd61d0952749ee7963bde24220d1be5ede023033/OpenSSH/OpenSSH_2k.log) using GitHub's **Download raw file** button. Use the Python 3.12 virtual environment from the [README](README.md#try-it) for the archive controls. HDFS and OpenStack use the same commands with their own filenames and hashes. [Source paths, SHA-256 and expected byte counts](data/additional_loghub.csv)
 
 ```sh
-python3 reproduction/compare_archives.py examples/events.jsonl
+python3 reproduction/prepare_input.py wrap-log OpenSSH_2k.log OpenSSH.jsonl
+python3 reproduction/replay.py OpenSSH.jsonl
+.venv/bin/python reproduction/compare_archives.py OpenSSH.jsonl
+```
+
+The archive controls also accept the small example supplied with this repository. The original measurements used libzstd 1.5.7, a single frame with content size, no checksum, and gzip with an empty filename and zero timestamp.
+
+```sh
+.venv/bin/python reproduction/compare_archives.py examples/events.jsonl
 ```
 
 [Measurement provenance, credits and limits](PROVENANCE.md)
