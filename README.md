@@ -1,6 +1,6 @@
 # Template Coding of System Logs and JSON Event Streams
 
-Piotr Wyszyński · Research software and technical note
+Research software and technical note
 
 [![Verify research results on main](https://github.com/kljnepk/log-template-compression/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/kljnepk/log-template-compression/actions/workflows/verify.yml)
 
