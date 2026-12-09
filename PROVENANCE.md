@@ -18,6 +18,6 @@ The gzip and Zstandard controls encode original input bytes with one complete gz
 
 The follow-up Loghub comparison uses the complete 2k log files from OpenSSH, HDFS and OpenStack at commit `dd61d0952749ee7963bde24220d1be5ede023033`. Each 2,000-line file was kept in the supplied order. All three families were selected before inspecting their new compression measurements. They form an exploratory transfer set. The source directory and the exact raw and wrapped digests are listed in the additional-input table.
 
-Piotr Wyszyński is credited for the research project. The repository packaging, English editorial work and verification tooling were prepared with AI assistance. The source datasets are obtained from their original providers.
+The underlying research is credited to Piotr Wyszyński. Repository packaging, English-language documentation and verification tooling were prepared separately from the original research records. Source datasets are obtained from their original providers.
 
 The README figure is generated from the versioned CSV files. To regenerate it with Matplotlib installed, run `python3 figures/plot.py` from the repository root. [Figure source](figures/plot.py)
